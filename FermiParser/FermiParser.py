@@ -1,7 +1,5 @@
-
-
-if __name__ =='__main__':
-    input=open('input.txt')
+def parse(iname):
+    input=open(iname)
     ncheck= False
     scheck= False
     output=""
@@ -45,7 +43,13 @@ if __name__ =='__main__':
                 scheck=True
             case "-12":
                 output+="??"
+            case "-13":
+                output+=" \u2192 "
             case _:
                 output+= " ?"+i+"? "
-    print(output)
-    exit
+    return output
+
+if __name__=="__main__":
+    pr=parse("input.txt")
+    print(pr)
+
