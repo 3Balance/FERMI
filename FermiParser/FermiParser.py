@@ -3,17 +3,18 @@ dick = {
     -2: ",",
     -3: ":",
     -4: " = ",
-    -5: ")+ ",
-    -6: ")* ",
-    -7: ")- ",
-    -8: ")/ ",
-    -9: ")^ ",
+    -5: " )+ ",
+    -6: " )* ",
+    -7: " )- ",
+    -8: " )/ ",
+    -9: " )^ ",
     -10: ".",
-    -11: "A",
-    -12: "??",
+    -11: " A",
+    -12: " ?? ",
     -13: " --> ",
-    -14: "{ ",
-    -15: " }",
+    -14: " {",
+    -15: "} ",
+    -16: " SET",
 }
 
 subscripts = {
@@ -48,8 +49,10 @@ def parse_tokens(sequence_tokens: list) -> str:
         if i >= 0:
             output += str(i)
             continue
-
-        output += dick[i]
+        if i in dick:
+            output += dick[i]
+        else:
+            output += f"?{i}?"
 
     # special case for double -2s
     output = output.replace(f"{dick[-2]}{dick[-2]}", "\n")
